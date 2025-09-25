@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHADAMONA - Démo Slider Dynamique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            .demo-container {
+    height: calc(100% + 70%); /* augmente de 70% */
+}
+
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .demo-header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .demo-header p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+        
+        .slider-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .feature-item i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .feature-item p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        .controls-demo {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 40px;
+            margin: 2rem 0;
+        }
+        
+        .controls-demo h3 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 0.75rem 1.5rem;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 0.75rem 1.5rem;
+            background: #2c3e50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fond animé du drapeau tchadien -->
+    <div class="flag-background">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe red"></div>
+    </div>
+
+    <div class="demo-container">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour à l'accueil
+        </a>
+        
+        <div class="demo-header">
+            <h1>Démo Slider Dynamique</h1>
+            <p>Découvrez toutes les fonctionnalités avancées de notre slider publicitaire</p>
+        </div>
+
+        <!-- Section Publicitaire Défilante -->
+        <section id="advertising-slider" class="advertising-slider">
+            <div class="container">
+                <div class="slider-header">
+                    <h2>Actualités et Offres Spéciales</h2>
+                    <p>Restez informé des dernières opportunités</p>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-wrapper" id="sliderWrapper">
+                        <!-- Les slides seront générés dynamiquement -->
+                    </div>
+                    <div class="slider-controls">
+                        <button class="slider-btn prev" onclick="changeSlide(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="slider-dots" id="sliderDots">
+                            <!-- Les points de navigation seront générés dynamiquement -->
+                        </div>
+                        <button class="slider-btn next" onclick="changeSlide(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contrôles de démonstration -->
+        <div class="controls-demo">
+            <h3>Contrôles de Démonstration</h3>
+            <div class="control-buttons">
+                <button class="control-btn" onclick="pauseAutoSlide()">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <button class="control-btn" onclick="startAutoSlide()">
+                    <i class="fas fa-play"></i> Play
+                </button>
+                <button class="control-btn" onclick="goToSlide(0)">
+                    <i class="fas fa-step-backward"></i> Premier
+                </button>
+                <button class="control-btn" onclick="goToSlide(slideData.length - 1)">
+                    <i class="fas fa-step-forward"></i> Dernier
+                </button>
+                <button class="control-btn" onclick="addDemoSlide()">
+                    <i class="fas fa-plus"></i> Ajouter Slide
+                </button>
+            </div>
+        </div>
+
+        <!-- Fonctionnalités du slider -->
+        <div class="slider-features">
+            <div class="feature-item">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Contrôles Tactiles</h3>
+                <p>Swipez à gauche ou à droite sur mobile pour naviguer entre les slides</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-images"></i>
+                <h3>Images de Fallback</h3>
+                <p>Images SVG intégrées en cas d'échec de chargement des images principales</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-magic"></i>
+                <h3>Animations Fluides</h3>
+                <p>Transitions et animations CSS avancées pour une expérience utilisateur optimale</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-clock"></i>
+                <h3>Défilement Automatique</h3>
+                <p>Changement automatique des slides toutes les 5 secondes avec pause au survol</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-mouse"></i>
+                <h3>Navigation Interactive</h3>
+                <p>Boutons de navigation et points indicateurs pour un contrôle précis</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-palette"></i>
+                <h3>Design Responsive</h3>
+                <p>Adaptation automatique à tous les écrans et appareils</p>
+            </div>
+        </div>
+
+        <!-- Informations techniques -->
+        <div class="controls-demo">
+            <h3>Informations Techniques</h3>
+            <div style="text-align: center; color: #7f8c8d;">
+                <p><strong>Technologies utilisées :</strong> HTML5, CSS3, JavaScript vanilla</p>
+                <p><strong>Animations :</strong> CSS Keyframes et transitions</p>
+                <p><strong>Responsive :</strong> Design mobile-first avec breakpoints</p>
+                <p><strong>Accessibilité :</strong> Navigation au clavier et lecteurs d'écran</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Fonction pour ajouter un slide de démonstration
+        function addDemoSlide() {
+            const newSlide = {
+                id: Date.now(),
+                title: "Nouveau Slide de Démo",
+                description: "Ce slide a été ajouté dynamiquement pour démontrer la flexibilité du système.",
+                image: "assets/slider/slide-demo.jpg",
+                fallbackImage: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2dyYWRpZW50KSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5YjU5YjI7c3RvcC1vcGFjaXR5OjEiIC8+CjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY0Njc2YztzdG9wLW9wYWNpdHk6MSIgLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8dGV4dCB4PSIyMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2xpZGUgZGUgRMOpbW88L3RleHQ+Cjx0ZXh0IHg9IjIwMCIgeT0iMTgwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Bam91dMOpIGR5bmFtaXF1ZW1lbnQ8L3RleHQ+Cjwvc3ZnPg==",
+                buttonText: "En savoir plus",
+                buttonLink: "#",
+                backgroundColor: "linear-gradient(135deg, #9b59b2 0%, #64676c 100%)"
+            };
+            
+            addSlide(newSlide);
+            
+            // Afficher une notification
+            showNotification("Nouveau slide ajouté avec succès !", "success");
+        }
+        
+        // Fonction pour afficher des notifications
+        function showNotification(message, type = "info") {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#27ae60' : '#3498db'};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                z-index: 10000;
+                animation: slideInFromRight 0.4s ease-out;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Initialiser les animations au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.feature-item').forEach(item => {
+                item.classList.add('fade-in-on-scroll');
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>

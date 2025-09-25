@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration Slider - KHADAMONA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .admin-header p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+        
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-panel h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-upload input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+        
+        .file-upload-label {
+            display: block;
+            padding: 1rem;
+            border: 2px dashed #e9ecef;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-label:hover {
+            border-color: #3498db;
+            background: #f8f9fa;
+        }
+        
+        .file-upload-label i {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+        
+        .btn-secondary:hover {
+            background: #bdc3c7;
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #229954;
+        }
+        
+        .slides-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .slide-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .slide-item:hover {
+            border-color: #3498db;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);
+        }
+        
+        .slide-item.active {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.05);
+        }
+        
+        .slide-thumbnail {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .slide-info {
+            flex: 1;
+        }
+        
+        .slide-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+        }
+        
+        .slide-meta {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .slide-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .slide-actions .btn {
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .status-active {
+            background: #27ae60;
+        }
+        
+        .status-inactive {
+            background: #e74c3c;
+        }
+        
+        .drag-handle {
+            cursor: move;
+            color: #95a5a6;
+            margin-right: 0.5rem;
+        }
+        
+        .preview-slider {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .preview-slider h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .slider-preview {
+            position: relative;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .preview-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .preview-slide.active {
+            opacity: 1;
+        }
+        
+        .preview-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .preview-slide-content {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            z-index: 10;
+        }
+        
+        .preview-slide-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .preview-slide-description {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .preview-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .preview-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #bdc3c7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .preview-dot.active {
+            background: #3498db;
+            transform: scale(1.2);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 10000;
+            animation: slideInFromRight 0.4s ease-out;
+        }
+        
+        .notification.success {
+            background: #27ae60;
+        }
+        
+        .notification.error {
+            background: #e74c3c;
+        }
+        
+        .notification.info {
+            background: #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .slide-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fond animé du drapeau tchadien -->
+    <div class="flag-background">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe red"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>KHADAMONA Admin</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Retour au site</a></li>
+                <li><a href="admin-slider-manager.html" class="active">Gestion Slider</a></li>
+                <li><a href="admin-news-manager.html">Gestion Actualités</a></li>
+                <li><a href="admin-offers-manager.html">Gestion Offres</a></li>
+                <li><a href="logout.html" class="nav-btn">Déconnexion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Gestion du Slider</h1>
+            <p>Gérez les images et contenus du slider publicitaire</p>
+        </div>
+
+        <div class="admin-grid">
+            <!-- Panel d'ajout/modification -->
+            <div class="admin-panel">
+                <h2><i class="fas fa-plus"></i> Ajouter/Modifier un Slide</h2>
+                <form id="slideForm">
+                    <div class="form-group">
+                        <label for="slideTitle">Titre du slide</label>
+                        <input type="text" id="slideTitle" name="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="slideDescription">Description</label>
+                        <textarea id="slideDescription" name="description" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="slideImage">Image</label>
+                        <div class="file-upload">
+                            <input type="file" id="slideImage" name="image" accept="image/*">
+                            <label for="slideImage" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div>Cliquez pour sélectionner une image</div>
+                                <div style="font-size: 0.8rem; color: #7f8c8d;">JPG, PNG, GIF (max 2MB)</div>
+                            </label>
+                        </div>
+                        <img id="imagePreview" class="preview-image" alt="Aperçu">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="slideButtonText">Texte du bouton</label>
+                        <input type="text" id="slideButtonText" name="buttonText" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="slideButtonLink">Lien du bouton</label>
+                        <input type="url" id="slideButtonLink" name="buttonLink" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="slideBackground">Couleur de fond</label>
+                        <select id="slideBackground" name="backgroundColor">
+                            <option value="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">Bleu-Violet</option>
+                            <option value="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">Rose-Rouge</option>
+                            <option value="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">Bleu-Cyan</option>
+                            <option value="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">Vert-Cyan</option>
+                            <option value="linear-gradient(135deg, #fa709a 0%, #fee140 100%)">Rose-Jaune</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="slideOrder">Ordre d'affichage</label>
+                        <input type="number" id="slideOrder" name="order" min="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="slideActive" name="active" checked>
+                            Slide actif
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fas fa-undo"></i> Réinitialiser
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Panel de gestion des slides -->
+            <div class="admin-panel">
+                <h2><i class="fas fa-list"></i> Slides existants</h2>
+                <div class="slides-list" id="slidesList">
+                    <!-- Les slides seront générés dynamiquement -->
+                </div>
+                
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-success" onclick="saveAllSlides()">
+                        <i class="fas fa-save"></i> Sauvegarder tous les changements
+                    </button>
+                    <button class="btn btn-secondary" onclick="previewSlider()">
+                        <i class="fas fa-eye"></i> Aperçu
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aperçu du slider -->
+        <div class="preview-slider" id="previewSlider" style="display: none;">
+            <h3><i class="fas fa-eye"></i> Aperçu du Slider</h3>
+            <div class="slider-preview" id="sliderPreview">
+                <!-- Les slides de prévisualisation seront générés ici -->
+            </div>
+            <div class="preview-controls" id="previewControls">
+                <!-- Les contrôles de prévisualisation -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin-slider-manager.js"></script>
+</body>
+</html>

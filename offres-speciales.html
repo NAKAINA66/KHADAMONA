@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offres Spéciales - KHADAMONA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .offers-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem;
+        }
+        
+        .offers-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .offers-header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .offers-header p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+        
+        .offers-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-card i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+        
+        .offers-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .filter-btn:hover {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .offer-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .offer-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #e74c3c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .offer-badge.promotion {
+            background: #e74c3c;
+        }
+        
+        .offer-badge.event {
+            background: #f39c12;
+        }
+        
+        .offer-badge.partnership {
+            background: #9b59b2;
+        }
+        
+        .offer-badge.new {
+            background: #27ae60;
+        }
+        
+        .offer-image {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .offer-card:hover .offer-image img {
+            transform: scale(1.05);
+        }
+        
+        .offer-content {
+            padding: 1.5rem;
+        }
+        
+        .offer-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .offer-description {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .offer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+        
+        .offer-dates {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .offer-dates span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .offer-dates i {
+            color: #3498db;
+        }
+        
+        .offer-type {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .offer-type.promotion {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+        
+        .offer-type.event {
+            background: rgba(243, 156, 18, 0.1);
+            color: #f39c12;
+        }
+        
+        .offer-type.partnership {
+            background: rgba(155, 89, 182, 0.1);
+            color: #9b59b2;
+        }
+        
+        .offer-type.new {
+            background: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+        }
+        
+        .offer-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .offer-btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+        
+        .offer-btn.primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .offer-btn.primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .offer-btn.secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+            border: 2px solid #ecf0f1;
+        }
+        
+        .offer-btn.secondary:hover {
+            background: #bdc3c7;
+            border-color: #bdc3c7;
+            transform: translateY(-2px);
+        }
+        
+        .countdown {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .countdown-title {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 0.5rem;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e74c3c;
+        }
+        
+        .countdown-label {
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+        }
+        
+        .featured-offer {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .featured-offer .offer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .featured-offer .offer-title {
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .featured-offer .offer-description {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .featured-offer .offer-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .featured-offer .offer-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .offers-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .featured-offer .offer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .offer-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fond animé du drapeau tchadien -->
+    <div class="flag-background">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe red"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html#accueil" aria-label="Accueil KHADAMONA">
+                    <img src="assets/TOBOM1.png" alt="KHADAMONA" />
+                </a>
+            </div>
+                            <ul class="nav-menu">
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="emplois.html">Emplois</a></li>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="offres-speciales.html">Offres Spéciales</a></li>
+                    <li><a href="index.html#geographie">Géographie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="slider-demo.html">Démo Slider</a></li>
+                    <li><a href="login.html" class="nav-btn">Connexion</a></li>
+                </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offers-container">
+        <div class="offers-header">
+            <h1>Offres Spéciales KHADAMONA</h1>
+            <p>Découvrez nos promotions, événements et partenariats exclusifs</p>
+        </div>
+
+        <div class="offers-stats">
+            <div class="stat-card">
+                <i class="fas fa-gift"></i>
+                <div class="stat-number" id="activeOffers">12</div>
+                <div class="stat-label">Offres Actives</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-alt"></i>
+                <div class="stat-number" id="upcomingEvents">5</div>
+                <div class="stat-label">Événements à Venir</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-handshake"></i>
+                <div class="stat-number" id="partnerships">8</div>
+                <div class="stat-label">Partenariats</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div class="stat-number" id="participants">1500+</div>
+                <div class="stat-label">Participants</div>
+            </div>
+        </div>
+
+        <div class="offers-filters">
+            <button class="filter-btn active" data-category="all">Toutes</button>
+            <button class="filter-btn" data-category="promotion">Promotions</button>
+            <button class="filter-btn" data-category="event">Événements</button>
+            <button class="filter-btn" data-category="partnership">Partenariats</button>
+            <button class="filter-btn" data-category="new">Nouveautés</button>
+        </div>
+
+        <div class="offers-grid" id="offersGrid">
+            <!-- Les offres spéciales seront générées dynamiquement -->
+        </div>
+    </div>
+
+    <script src="js/offres-speciales.js"></script>
+</body>
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>KHADAMONA</h3>
+                <p>La plateforme de recrutement qui connecte les talents du Tchad</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+                                <div class="footer-section">
+                    <h4>Liens utiles</h4>
+                    <ul>
+                        <li><a href="emplois.html">Offres d'emploi</a></li>
+                        <li><a href="#geographie">Géographie</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="conditions.html">Conditions générales</a></li>
+                        <li><a href="privacy.html">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +235 66665375</li>
+                    <li><i class="fas fa-envelope"></i> ndorsoumna@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> N'Djamena, Tchad</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 KHADAMONA. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/geography.js"></script>
+<script src="js/ai-assistant.js"></script>
+</body>
+</html>

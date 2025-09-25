@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - KHADAMONA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+    <!-- Fond animé du drapeau tchadien -->
+    <div class="flag-background">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe red"></div>
+    </div>
+
+    <!-- Navigation principale -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html#accueil" aria-label="Accueil KHADAMONA">
+                    <img src="assets/TOBOM1.png" alt="KHADAMONA" />
+                </a>
+            </div>
+                            <ul class="nav-menu">
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="emplois.html">Emplois</a></li>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="offres-speciales.html">Offres Spéciales</a></li>
+                    <li><a href="index.html#geographie">Géographie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="slider-demo.html">Démo Slider</a></li>
+                    <li><a href="login.html" class="nav-btn">Connexion</a></li>
+                </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <div class="container">
+            <!-- En-tête de la page -->
+            <div class="page-header">
+                <h1>Contactez-nous</h1>
+                <p>Nous sommes là pour vous aider. N'hésitez pas à nous contacter pour toute question ou assistance.</p>
+            </div>
+
+            <div class="contact-container">
+                <!-- Informations de contact -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Adresse</h3>
+                            <p>123 Avenue de la Paix<br>N'Djamena, Tchad</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Téléphone</h3>
+                            <p>+235 66665375<br>+235 66665375</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Email</h3>
+                            <p>ndorsoumna@gmail.com<br>support@kadamona.td</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Horaires</h3>
+                            <p>TOUJOURS DISPONIBLE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de contact -->
+                <div class="contact-form-container">
+                    <div class="form-card">
+                        <h2>Envoyez-nous un message</h2>
+                        <form id="contactForm" class="contact-form">
+                            <!-- Champs obligatoires -->
+                            <div class="form-group">
+                                <label for="fullName" class="required">Nom complet</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                                <div class="error-message" id="fullNameError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="required">Adresse email</label>
+                                <input type="email" id="email" name="email" required>
+                                <div class="error-message" id="emailError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject" class="required">Sujet</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Sélectionnez un sujet</option>
+                                    <option value="general">Question générale</option>
+                                    <option value="technical">Problème technique</option>
+                                    <option value="account">Gestion de compte</option>
+                                    <option value="payment">Paiement et facturation</option>
+                                    <option value="security">Sécurité et confidentialité</option>
+                                    <option value="partnership">Partenariat commercial</option>
+                                    <option value="feedback">Retour d'expérience</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                                <div class="error-message" id="subjectError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="required">Message</label>
+                                <textarea id="message" name="message" rows="6" required placeholder="Décrivez votre demande en détail..."></textarea>
+                                <div class="error-message" id="messageError"></div>
+                                <div class="char-counter">
+                                    <span id="charCount">0</span> / 1000 caractères
+                                </div>
+                            </div>
+
+                            <!-- Champs optionnels -->
+                            <div class="form-group">
+                                <label for="phone">Numéro de téléphone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+235 XXXXXXXX">
+                                <div class="error-message" id="phoneError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Type d'utilisateur</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="userType" value="candidate">
+                                        <span class="radio-custom"></span>
+                                        Candidat
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="userType" value="employer">
+                                        <span class="radio-custom"></span>
+                                        Employeur
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="userType" value="visitor">
+                                        <span class="radio-custom"></span>
+                                        Visiteur
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- reCAPTCHA -->
+                            <div class="form-group">
+                                <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+                                <div class="error-message" id="captchaError"></div>
+                            </div>
+
+                            <!-- Boutons -->
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    <span class="btn-text">Envoyer le message</span>
+                                    <span class="btn-loading" style="display: none;">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        Envoi en cours...
+                                    </span>
+                                </button>
+                                <button type="reset" class="btn btn-secondary">Réinitialiser</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2>Questions fréquemment posées</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment créer un compte sur KHADAMONA ?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Pour créer un compte, cliquez sur le bouton "Candidat" ou "Employeur" dans la navigation, puis remplissez le formulaire d'inscription avec vos informations personnelles ou professionnelles.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment fonctionne le paiement de la caution ?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>La caution peut être payée via Airtel Money, Moov Money ou carte bancaire. Le montant est de 5000 FCFA et est remboursable à 80% sous certaines conditions.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Comment vérifier l'identité des utilisateurs ?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Nous utilisons un système de vérification d'identité sécurisé qui nécessite le téléchargement de documents officiels (carte d'identité, passeport, etc.).</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Quelles sont les provinces couvertes par KHADAMONA ?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>KHADAMONA couvre l'ensemble des 23 provinces du Tchad, incluant toutes les préfectures et sous-préfectures pour une couverture géographique complète.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Assistant IA - Partagé et toujours visible -->
+    <div class="ai-assistant-shared" id="aiAssistantShared">
+        <div class="ai-header-shared" onclick="toggleSharedAI()">
+            <div class="ai-title-shared">
+                <i class="fas fa-robot"></i>
+                <span>Assistant IA</span>
+            </div>
+            <i class="fas fa-chevron-up" id="aiToggleIcon"></i>
+        </div>
+        <div class="ai-content-shared" id="aiContentShared">
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message">
+                    <div class="ai-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="ai-text">
+                        Bonjour ! Je suis l'assistant IA de KHADAMONA. Comment puis-je vous aider aujourd'hui ?
+                    </div>
+                </div>
+            </div>
+            <div class="ai-input-container">
+                <input type="text" id="aiInput" placeholder="Posez votre question..." maxlength="500">
+                <button onclick="sendSharedAIMessage()" id="aiSendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>KHADAMONA</h3>
+                    <p>La plateforme de recrutement qui connecte les talents du Tchad</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                                    <div class="footer-section">
+                        <h4>Liens utiles</h4>
+                        <ul>
+                            <li><a href="emplois.html">Offres d'emploi</a></li>
+                            <li><a href="#geographie">Géographie</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="conditions.html">Conditions générales</a></li>
+                            <li><a href="privacy.html">Politique de confidentialité</a></li>
+                        </ul>
+                    </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +235 66665375</li>
+                        <li><i class="fas fa-envelope"></i> ndorsoumna@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> N'Djamena, Tchad</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 KHADAMONA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/geography.js"></script>
+    <script src="js/ai-assistant.js"></script>
+</body>
+
+<!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration Slider - KHADAMONA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin-slider.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Flag Background -->
+    <div class="flag-background">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe red"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/TOBOM1.png" alt="">
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link">Connexion</a>
+                <a href="register-candidate.html" class="nav-link">Candidat</a>
+                <a href="register-employer.html" class="nav-link">Employeur</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="section-header">
+            <h1><i class="fas fa-images"></i> Gestion du Slider Publicitaire</h1>
+            <p>Administration du contenu du slider de la page d'accueil</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalSlides">0</h3>
+                    <p>Slides actifs</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalViews">0</h3>
+                    <p>Vues totales</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="lastUpdate">-</h3>
+                    <p>Dernière mise à jour</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions Bar -->
+        <div class="actions-bar">
+            <button id="addSlideBtn" class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                Ajouter un Slide
+            </button>
+            <button id="previewSliderBtn" class="btn btn-secondary">
+                <i class="fas fa-eye"></i>
+                Aperçu du Slider
+            </button>
+            <button id="exportDataBtn" class="btn btn-secondary">
+                <i class="fas fa-download"></i>
+                Exporter les données
+            </button>
+        </div>
+
+        <!-- Slides List -->
+        <div class="slides-container">
+            <div class="slides-header">
+                <h2>Slides Publicitaires</h2>
+                <span id="slidesCount" class="slides-count">0 slide(s)</span>
+            </div>
+            <div id="slidesList" class="slides-list">
+                <!-- Les slides seront chargés ici dynamiquement -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Slide Modal -->
+    <div id="slideModal" class="modal">
+        <div class="modal-content slide-modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Ajouter un Slide</h2>
+                <button class="modal-close" onclick="closeSlideModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="slideForm" class="slide-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="slideTitle">Titre</label>
+                            <input type="text" id="slideTitle" name="slideTitle" required>
+                            <span class="error-message" id="slideTitleError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="slideOrder">Ordre d'affichage</label>
+                            <input type="number" id="slideOrder" name="slideOrder" min="1" value="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="slideDescription">Description</label>
+                        <textarea id="slideDescription" name="slideDescription" rows="3" required></textarea>
+                        <span class="error-message" id="slideDescriptionError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="slideImage">Image (URL)</label>
+                            <input type="url" id="slideImage" name="slideImage" required>
+                            <small>URL de l'image (JPG, PNG recommandé)</small>
+                            <span class="error-message" id="slideImageError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="slideBackground">Couleur de fond</label>
+                            <select id="slideBackground" name="slideBackground">
+                                <option value="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">Violet</option>
+                                <option value="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">Rose</option>
+                                <option value="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">Bleu</option>
+                                <option value="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">Vert</option>
+                                <option value="linear-gradient(135deg, #fa709a 0%, #fee140 100%)">Orange</option>
+                                <option value="linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)">Pastel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="slideButtonText">Texte du bouton</label>
+                            <input type="text" id="slideButtonText" name="slideButtonText" placeholder="Ex: En savoir plus">
+                        </div>
+                        <div class="form-group">
+                            <label for="slideButtonLink">Lien du bouton</label>
+                            <input type="url" id="slideButtonLink" name="slideButtonLink" placeholder="Ex: https://...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="slideActive" name="slideActive" checked>
+                            <span class="checkmark"></span>
+                            Slide actif
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeSlideModal()">Annuler</button>
+                <button id="saveSlideBtn" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content preview-modal">
+            <div class="modal-header">
+                <h2>Aperçu du Slider</h2>
+                <button class="modal-close" onclick="closePreviewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-container">
+                    <div class="preview-slider" id="previewSlider">
+                        <!-- Aperçu du slider -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant -->
+    <div id="aiAssistant" class="ai-assistant">
+        <div class="ai-header" onclick="toggleAI()">
+            <i class="fas fa-robot"></i>
+            <span>Assistant IA</span>
+            <i class="fas fa-chevron-up" id="aiToggleIcon"></i>
+        </div>
+        <div class="ai-body" id="aiBody">
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message">
+                    <i class="fas fa-robot"></i>
+                    <div class="message-content">
+                        <p>Bonjour ! Je suis votre assistant IA pour l'administration du slider. Comment puis-je vous aider ?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-input">
+                <input type="text" id="aiInput" placeholder="Posez votre question...">
+                <button onclick="sendAIMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/admin-slider.js"></script>
+</body>
+</html>

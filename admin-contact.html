@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration Contact - KHADAMONA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin-contact.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Fond animé du drapeau tchadien -->
+    <div class="flag-background">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe red"></div>
+    </div>
+
+    <!-- Navigation principale -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <h2>KHADAMONA</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="contact.html" class="nav-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+                <a href="admin-contact.html" class="nav-link active">
+                    <i class="fas fa-cog"></i>
+                    <span>Administration</span>
+                </a>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <img src="assets/7d64f6ed0175ba0aeb45a82b89a744ba.jpg" alt="Admin" class="Tchad">
+                    <div class="user-details">
+                        <span class="user-name">Administrateur</span>
+                        <span class="user-role">Admin</span>
+                    </div>
+                </div>
+                <div class="user-menu">
+                    <button class="user-menu-btn" onclick="toggleUserMenu()">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#settings" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            <span>Paramètres</span>
+                        </a>
+                        <a href="contact.html" class="dropdown-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>Contact</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="index.html" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Retour à l'accueil</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="dashboard-main">
+        <div class="section-header">
+            <h1><i class="fas fa-envelope"></i> Gestion des Messages de Contact</h1>
+            <p>Administration des demandes de contact et support</p>
+        </div>
+
+        <!-- Statistiques rapides -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-inbox"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalMessages">0</h3>
+                    <p>Total messages</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon new">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="newMessages">0</h3>
+                    <p>Nouveaux</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon treated">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="treatedMessages">0</h3>
+                    <p>Traités</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon closed">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="closedMessages">0</h3>
+                    <p>Fermés</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtres et recherche -->
+        <div class="filters-bar">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Rechercher par nom, email ou sujet...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="filter-group">
+                <select id="statusFilter">
+                    <option value="">Tous les statuts</option>
+                    <option value="new">Nouveau</option>
+                    <option value="treated">Traité</option>
+                    <option value="closed">Fermé</option>
+                </select>
+                
+                <select id="subjectFilter">
+                    <option value="">Tous les sujets</option>
+                    <option value="general">Question générale</option>
+                    <option value="technical">Problème technique</option>
+                    <option value="account">Gestion de compte</option>
+                    <option value="payment">Paiement et facturation</option>
+                    <option value="security">Sécurité et confidentialité</option>
+                    <option value="partnership">Partenariat commercial</option>
+                    <option value="feedback">Retour d'expérience</option>
+                    <option value="other">Autre</option>
+                </select>
+                
+                <select id="userTypeFilter">
+                    <option value="">Tous les types</option>
+                    <option value="candidate">Candidat</option>
+                    <option value="employer">Employeur</option>
+                    <option value="visitor">Visiteur</option>
+                </select>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="exportMessages('csv')">
+                    <i class="fas fa-download"></i>
+                    Export CSV
+                </button>
+                <button class="btn btn-secondary" onclick="exportMessages('pdf')">
+                    <i class="fas fa-file-pdf"></i>
+                    Export PDF
+                </button>
+                <button class="btn btn-primary" onclick="refreshMessages()">
+                    <i class="fas fa-sync-alt"></i>
+                    Actualiser
+                </button>
+            </div>
+        </div>
+
+        <!-- Liste des messages -->
+        <div class="messages-container">
+            <div class="messages-header">
+                <div class="header-item">Expéditeur</div>
+                <div class="header-item">Sujet</div>
+                <div class="header-item">Type</div>
+                <div class="header-item">Date</div>
+                <div class="header-item">Statut</div>
+                <div class="header-item">Actions</div>
+            </div>
+            
+            <div class="messages-list" id="messagesList">
+                <!-- Les messages seront chargés dynamiquement -->
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <!-- La pagination sera générée dynamiquement -->
+        </div>
+    </main>
+
+    <!-- Modal de détail du message -->
+    <div class="modal" id="messageDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Détail du Message</h2>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="messageDetailContent">
+                <!-- Le contenu du message sera chargé ici -->
+            </div>
+            <div class="modal-footer">
+                <div class="status-actions">
+                    <button class="btn btn-secondary" onclick="changeMessageStatus('treated')">
+                        <i class="fas fa-check"></i>
+                        Marquer comme traité
+                    </button>
+                    <button class="btn btn-secondary" onclick="changeMessageStatus('closed')">
+                        <i class="fas fa-times"></i>
+                        Fermer
+                    </button>
+                </div>
+                <div class="response-actions">
+                    <button class="btn btn-primary" onclick="showResponseForm()">
+                        <i class="fas fa-reply"></i>
+                        Répondre
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal()">
+                        Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de réponse -->
+    <div class="modal" id="responseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Répondre au message</h2>
+                <button class="close" onclick="closeResponseModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="responseForm">
+                    <div class="form-group">
+                        <label for="responseSubject">Sujet de la réponse</label>
+                        <input type="text" id="responseSubject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="responseMessage">Message de réponse</label>
+                        <textarea id="responseMessage" rows="6" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="markAsTreated">
+                            Marquer comme traité après envoi
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeResponseModal()">Annuler</button>
+                <button class="btn btn-primary" onclick="sendResponse()">
+                    <i class="fas fa-paper-plane"></i>
+                    Envoyer la réponse
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assistant IA - Partagé et toujours visible -->
+    <div class="ai-assistant-shared" id="aiAssistantShared">
+        <div class="ai-header-shared" onclick="toggleSharedAI()">
+            <div class="ai-title-shared">
+                <i class="fas fa-robot"></i>
+                <span>Assistant IA</span>
+            </div>
+            <i class="fas fa-chevron-up" id="aiToggleIcon"></i>
+        </div>
+        <div class="ai-content-shared" id="aiContentShared">
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message">
+                    <div class="ai-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="ai-text">
+                        Bonjour ! Je suis l'assistant IA de KHADAMONA. Comment puis-je vous aider avec la gestion des messages de contact ?
+                    </div>
+                </div>
+            </div>
+            <div class="ai-input-container">
+                <input type="text" id="aiInput" placeholder="Posez votre question..." maxlength="500">
+                <button onclick="sendSharedAIMessage()" id="aiSendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/admin-contact.js"></script>
+</body>
+</html>

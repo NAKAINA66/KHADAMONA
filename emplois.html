@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emplois - KHADAMONA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/emplois.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Flag Background -->
+    <div class="flag-background">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe red"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html#accueil" aria-label="Accueil KHADAMONA">
+                    <img src="assets/TOBOM1.png" alt="KHADAMONA" />
+                </a>
+            </div>
+                            <ul class="nav-menu">
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="emplois.html">Emplois</a></li>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="offres-speciales.html">Offres Spéciales</a></li>
+                    <li><a href="index.html#geographie">Géographie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="slider-demo.html">Démo Slider</a></li>
+                    <li><a href="login.html" class="nav-btn">Connexion</a></li>
+                </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Offres d'emploi</h1>
+                <p>Découvrez les meilleures opportunités professionnelles au Tchad</p>
+            </div>
+
+            <!-- Filters and Actions Bar -->
+            <div class="filters-actions-bar">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="sectorFilter">Secteur</label>
+                        <select id="sectorFilter" class="filter-select">
+                            <option value="">Tous les secteurs</option>
+                            <option value="informatique">Informatique</option>
+                            <option value="finance">Finance</option>
+                            <option value="sante">Santé</option>
+                            <option value="education">Éducation</option>
+                            <option value="commerce">Commerce</option>
+                            <option value="agriculture">Agriculture</option>
+                            <option value="transport">Transport</option>
+                            <option value="construction">Construction</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="provinceFilter">Province</label>
+                        <select id="provinceFilter" class="filter-select">
+                            <option value="">Toutes les provinces</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="prefectureFilter">Préfecture</label>
+                        <select id="prefectureFilter" class="filter-select">
+                            <option value="">Toutes les préfectures</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="contractFilter">Type de contrat</label>
+                        <select id="contractFilter" class="filter-select">
+                            <option value="">Tous les contrats</option>
+                            <option value="CDI">CDI</option>
+                            <option value="CDD">CDD</option>
+                            <option value="Stage">Stage</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Temporaire">Temporaire</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions-container">
+                    <button id="newJobBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Nouveau Emploi
+                    </button>
+                    <button id="refreshBtn" class="btn btn-secondary">
+                        <i class="fas fa-refresh"></i>
+                        Actualiser
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Rechercher un emploi, une entreprise, un lieu...">
+                    <button id="searchBtn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Jobs List -->
+            <div class="jobs-container">
+                <div class="jobs-header">
+                    <h2>Offres disponibles</h2>
+                    <span id="jobsCount" class="jobs-count">0 emploi(s) trouvé(s)</span>
+                </div>
+                <div id="jobsList" class="jobs-list">
+                    <!-- Jobs will be loaded here dynamically -->
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+                <div class="pagination">
+                    <button id="prevPage" class="pagination-btn" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                        Précédent
+                    </button>
+                    <div id="pageNumbers" class="page-numbers">
+                        <!-- Page numbers will be generated here -->
+                    </div>
+                    <button id="nextPage" class="pagination-btn">
+                        Suivant
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Job Detail Modal -->
+    <div id="jobDetailModal" class="modal">
+        <div class="modal-content job-detail-modal">
+            <div class="modal-header">
+                <h2 id="modalJobTitle">Titre de l'emploi</h2>
+                <button class="modal-close" onclick="closeJobDetailModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="modalJobContent">
+                    <!-- Job details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeJobDetailModal()">Fermer</button>
+                <button id="applyJobBtn" class="btn btn-primary" onclick="openApplicationModal()">
+                    <i class="fas fa-paper-plane"></i>
+                    Postuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Job Modal -->
+    <div id="newJobModal" class="modal">
+        <div class="modal-content new-job-modal">
+            <div class="modal-header">
+                <h2>Publier une nouvelle offre d'emploi</h2>
+                <button class="modal-close" onclick="closeNewJobModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="newJobForm" class="new-job-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobTitle">Titre du poste</label>
+                            <input type="text" id="jobTitle" name="jobTitle" required>
+                            <span class="error-message" id="jobTitleError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="employerName">Nom de l'employeur</label>
+                            <input type="text" id="employerName" name="employerName" required>
+                            <span class="error-message" id="employerNameError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobDescription">Description du poste</label>
+                        <textarea id="jobDescription" name="jobDescription" rows="4" required></textarea>
+                        <span class="error-message" id="jobDescriptionError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobSector">Secteur d'activité</label>
+                            <select id="jobSector" name="jobSector" required>
+                                <option value="">Sélectionner un secteur</option>
+                                <option value="informatique">Informatique</option>
+                                <option value="finance">Finance</option>
+                                <option value="sante">Santé</option>
+                                <option value="education">Éducation</option>
+                                <option value="commerce">Commerce</option>
+                                <option value="agriculture">Agriculture</option>
+                                <option value="transport">Transport</option>
+                                <option value="construction">Construction</option>
+                            </select>
+                            <span class="error-message" id="jobSectorError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="contractType">Type de contrat</label>
+                            <select id="contractType" name="contractType" required>
+                                <option value="">Sélectionner un type</option>
+                                <option value="CDI">CDI</option>
+                                <option value="CDD">CDD</option>
+                                <option value="Stage">Stage</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Temporaire">Temporaire</option>
+                            </select>
+                            <span class="error-message" id="contractTypeError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobProvince">Province</label>
+                            <select id="jobProvince" name="jobProvince" required>
+                                <option value="">Sélectionner une province</option>
+                            </select>
+                            <span class="error-message" id="jobProvinceError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobPrefecture">Préfecture</label>
+                            <select id="jobPrefecture" name="jobPrefecture" required>
+                                <option value="">Sélectionner une préfecture</option>
+                            </select>
+                            <span class="error-message" id="jobPrefectureError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobSubPrefecture">Sous-préfecture</label>
+                        <select id="jobSubPrefecture" name="jobSubPrefecture">
+                            <option value="">Sélectionner une sous-préfecture</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="openPositions">Nombre de postes ouverts</label>
+                            <input type="number" id="openPositions" name="openPositions" min="1" required>
+                            <span class="error-message" id="openPositionsError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="salary">Salaire (optionnel)</label>
+                            <input type="text" id="salary" name="salary" placeholder="Ex: 150,000 FCFA">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="educationLevel">Niveau d'étude requis</label>
+                            <select id="educationLevel" name="educationLevel">
+                                <option value="">Sélectionner un niveau</option>
+                                <option value="Primaire">Primaire</option>
+                                <option value="Secondaire">Secondaire</option>
+                                <option value="Bac">Bac</option>
+                                <option value="Bac+2">Bac+2</option>
+                                <option value="Bac+3">Bac+3</option>
+                                <option value="Bac+4">Bac+4</option>
+                                <option value="Bac+5">Bac+5</option>
+                                <option value="Doctorat">Doctorat</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experienceRequired">Expérience requise</label>
+                            <select id="experienceRequired" name="experienceRequired">
+                                <option value="">Sélectionner</option>
+                                <option value="Aucune">Aucune</option>
+                                <option value="1-2 ans">1-2 ans</option>
+                                <option value="3-5 ans">3-5 ans</option>
+                                <option value="5-10 ans">5-10 ans</option>
+                                <option value="10+ ans">10+ ans</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="applicationStart">Date de début de candidature</label>
+                            <input type="date" id="applicationStart" name="applicationStart" required>
+                            <span class="error-message" id="applicationStartError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="applicationEnd">Date de fin de candidature</label>
+                            <input type="date" id="applicationEnd" name="applicationEnd" required>
+                            <span class="error-message" id="applicationEndError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobDocuments">Documents complémentaires</label>
+                        <input type="file" id="jobDocuments" name="jobDocuments" multiple accept=".pdf,.doc,.docx">
+                        <small>Formats acceptés: PDF, DOC, DOCX (max 5MB par fichier)</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeNewJobModal()">Annuler</button>
+                <button id="publishJobBtn" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    Publier l'emploi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content application-modal">
+            <div class="modal-header">
+                <h2>Postuler à l'offre</h2>
+                <button class="modal-close" onclick="closeApplicationModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="applicationForm" class="application-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="applicantFirstName">Prénom</label>
+                            <input type="text" id="applicantFirstName" name="applicantFirstName" required>
+                            <span class="error-message" id="applicantFirstNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="applicantLastName">Nom</label>
+                            <input type="text" id="applicantLastName" name="applicantLastName" required>
+                            <span class="error-message" id="applicantLastNameError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicantBirthDate">Date de naissance</label>
+                        <input type="date" id="applicantBirthDate" name="applicantBirthDate" required>
+                        <span class="error-message" id="applicantBirthDateError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicantEducation">Niveau d'étude</label>
+                        <select id="applicantEducation" name="applicantEducation" required>
+                            <option value="">Sélectionner votre niveau</option>
+                            <option value="Primaire">Primaire</option>
+                            <option value="Secondaire">Secondaire</option>
+                            <option value="Bac">Bac</option>
+                            <option value="Bac+2">Bac+2</option>
+                            <option value="Bac+3">Bac+3</option>
+                            <option value="Bac+4">Bac+4</option>
+                            <option value="Bac+5">Bac+5</option>
+                            <option value="Doctorat">Doctorat</option>
+                        </select>
+                        <span class="error-message" id="applicantEducationError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="applicantProvince">Province</label>
+                            <select id="applicantProvince" name="applicantProvince" required>
+                                <option value="">Sélectionner une province</option>
+                            </select>
+                            <span class="error-message" id="applicantProvinceError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="applicantPrefecture">Préfecture</label>
+                            <select id="applicantPrefecture" name="applicantPrefecture" required>
+                                <option value="">Sélectionner une préfecture</option>
+                            </select>
+                            <span class="error-message" id="applicantPrefectureError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicantSubPrefecture">Sous-préfecture</label>
+                        <select id="applicantSubPrefecture" name="applicantSubPrefecture">
+                            <option value="">Sélectionner une sous-préfecture</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="applicantPhone">Téléphone</label>
+                            <input type="tel" id="applicantPhone" name="applicantPhone" required>
+                            <span class="error-message" id="applicantPhoneError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="applicantEmail">Email</label>
+                            <input type="email" id="applicantEmail" name="applicantEmail" required>
+                            <span class="error-message" id="applicantEmailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicantDocuments">Documents/Certificats</label>
+                        <input type="file" id="applicantDocuments" name="applicantDocuments" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+                        <small>CV, diplômes, certificats (PDF, DOC, DOCX, JPG, PNG - max 5MB par fichier)</small>
+                        <span class="error-message" id="applicantDocumentsError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicantMessage">Message au recruteur (optionnel)</label>
+                        <textarea id="applicantMessage" name="applicantMessage" rows="3" placeholder="Présentez-vous et expliquez pourquoi vous êtes intéressé par ce poste..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeApplicationModal()">Annuler</button>
+                <button id="sendApplicationBtn" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    Envoyer ma candidature
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant -->
+    <div id="aiAssistant" class="ai-assistant">
+        <div class="ai-header" onclick="toggleAI()">
+            <i class="fas fa-robot"></i>
+            <span>Assistant IA</span>
+            <i class="fas fa-chevron-up" id="aiToggleIcon"></i>
+        </div>
+        <div class="ai-body" id="aiBody">
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message">
+                    <i class="fas fa-robot"></i>
+                    <div class="message-content">
+                        <p>Bonjour ! Je suis votre assistant IA pour KHADAMONA. Comment puis-je vous aider avec votre recherche d'emploi ?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-input">
+                <input type="text" id="aiInput" placeholder="Posez votre question...">
+                <button onclick="sendAIMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>KHADAMONA</h3>
+                    <p>La plateforme de recrutement qui connecte les talents du Tchad</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                                    <div class="footer-section">
+                        <h4>Liens utiles</h4>
+                        <ul>
+                            <li><a href="emplois.html">Offres d'emploi</a></li>
+                            <li><a href="#geographie">Géographie</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="conditions.html">Conditions générales</a></li>
+                            <li><a href="privacy.html">Politique de confidentialité</a></li>
+                        </ul>
+                    </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +235 66665375</li>
+                        <li><i class="fas fa-envelope"></i> ndorsoumna@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> N'Djamena, Tchad</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 KHADAMONA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/geography.js"></script>
+    <script src="js/ai-assistant.js"></script>
+</body>
+  </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/geography.js"></script>
+    <script src="js/emplois.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement de Caution - KHADAMONA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/payment.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Fond animé du drapeau tchadien -->
+    <div class="flag-background">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe yellow"></div>
+        <div class="flag-stripe red"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <h2>KHADAMONA</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.html#emplois">Emplois</a></li>
+                <li><a href="index.html#geographie">Géographie</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section de paiement -->
+    <section class="payment-section">
+        <div class="payment-container">
+            <div class="payment-card">
+                <div class="payment-header">
+                    <h1>Paiement de Caution</h1>
+                    <p>Finalisez votre inscription en payant la caution de 1,000 FCFA</p>
+                </div>
+
+                <!-- Résumé de la commande -->
+                <div class="order-summary">
+                    <h3><i class="fas fa-receipt"></i> Résumé de votre inscription</h3>
+                    <div class="summary-item">
+                        <span>Inscription candidat</span>
+                        <span>Gratuit</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Caution de sécurité</span>
+                        <span>1,000 FCFA</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total à payer</span>
+                        <span>1,000 FCFA</span>
+                    </div>
+                </div>
+
+                <!-- Méthodes de paiement -->
+                <div class="payment-methods">
+                    <h3><i class="fas fa-credit-card"></i> Méthode de paiement</h3>
+                    
+                    <div class="method-options">
+                        <label class="method-option active">
+                            <input type="radio" name="paymentMethod" value="airtel" checked>
+                            <div class="method-content">
+                                <div class="method-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>Airtel Money</h4>
+                                    <p>Paiement sécurisé via mobile money</p>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="paymentMethod" value="moov">
+                            <div class="method-content">
+                                <div class="method-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>Moov Money</h4>
+                                    <p>Paiement sécurisé via mobile money</p>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="paymentMethod" value="card">
+                            <div class="method-content">
+                                <div class="method-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h4>Carte bancaire</h4>
+                                    <p>Visa, Mastercard, etc.</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Formulaire de paiement -->
+                <form id="paymentForm" class="payment-form">
+                    <!-- Airtel Money -->
+                    <div id="airtelForm" class="payment-form-section active">
+                        <div class="form-group">
+                            <label for="airtelPhone">Numéro Airtel Money</label>
+                            <div class="input-group">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="airtelPhone" name="airtelPhone" placeholder="+235 XX XX XX XX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="airtelPin">Code PIN</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="airtelPin" name="airtelPin" placeholder="Code PIN à 4 chiffres" maxlength="4" required>
+                                <button type="button" class="password-toggle" onclick="togglePin()">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="payment-info">
+                            <div class="info-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Paiement sécurisé et crypté</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Validation instantanée</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-receipt"></i>
+                                <span>Reçu électronique automatique</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Moov Money -->
+                    <div id="moovForm" class="payment-form-section">
+                        <div class="form-group">
+                            <label for="moovPhone">Numéro Moov Money</label>
+                            <div class="input-group">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="moovPhone" name="moovPhone" placeholder="+235 XX XX XX XX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="moovPin">Code PIN</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="moovPin" name="moovPin" placeholder="Code PIN à 4 chiffres" maxlength="4" required>
+                                <button type="button" class="password-toggle" onclick="toggleMoovPin()">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carte bancaire -->
+                    <div id="cardForm" class="payment-form-section">
+                        <div class="form-group">
+                            <label for="cardNumber">Numéro de carte</label>
+                            <div class="input-group">
+                                <i class="fas fa-credit-card"></i>
+                                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardExpiry">Date d'expiration</label>
+                                <div class="input-group">
+                                    <i class="fas fa-calendar"></i>
+                                    <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/AA" maxlength="5" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cardCvv">CVV</label>
+                                <div class="input-group">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="cardCvv" name="cardCvv" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cardName">Nom sur la carte</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="cardName" name="cardName" placeholder="Nom et prénom" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conditions -->
+                    <div class="payment-terms">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="paymentTerms" name="paymentTerms" required>
+                            <span class="checkmark"></span>
+                            J'accepte les <a href="terms.html" target="_blank">conditions de paiement</a> et la <a href="privacy.html" target="_blank">politique de confidentialité</a> *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="payment-btn">
+                        <i class="fas fa-lock"></i>
+                        Payer 1,000 FCFA
+                    </button>
+                </form>
+
+                <div class="payment-footer">
+                    <p><i class="fas fa-info-circle"></i> La caution sera remboursée après validation de votre profil par nos administrateurs</p>
+                </div>
+            </div>
+
+            <div class="payment-info-card">
+                <div class="info-content">
+                    <h2>Pourquoi payer une caution ?</h2>
+                    <p>La caution de 1,000 FCFA garantit la qualité et la sécurité de notre plateforme de recrutement.</p>
+                    
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Sécurité</h4>
+                                <p>Protection contre les faux profils et les abus</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Validation</h4>
+                                <p>Vérification de l'authenticité des documents</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-undo"></i>
+                            <div>
+                                <h4>Remboursement</h4>
+                                <p>Caution remboursée après validation du profil</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>Support</h4>
+                                <p>Accès au support client prioritaire</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="security-info">
+                        <h3><i class="fas fa-lock"></i> Sécurité des paiements</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Chiffrement SSL 256-bit</li>
+                            <li><i class="fas fa-check"></i> Conformité PCI DSS</li>
+                            <li><i class="fas fa-check"></i> Protection contre la fraude</li>
+                            <li><i class="fas fa-check"></i> Données sécurisées</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assistant IA -->
+    <div id="aiAssistant" class="ai-assistant">
+        <div class="ai-toggle" onclick="toggleAI()">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="ai-chat" id="aiChat">
+            <div class="ai-header">
+                <h3>Assistant KHADAMONA</h3>
+                <button class="ai-close" onclick="toggleAI()">×</button>
+            </div>
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message">
+                    <i class="fas fa-robot"></i>
+                    <p>Besoin d'aide pour le paiement ? Je suis là pour vous assister !</p>
+                </div>
+            </div>
+            <div class="ai-input">
+                <input type="text" id="aiInput" placeholder="Posez votre question...">
+                <button onclick="sendAIMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>
